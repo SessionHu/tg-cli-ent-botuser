@@ -95,6 +95,11 @@ for await (let line of rl) {
       }), { depth: null });
     else if (ps[0] === 'sticker' || ps[0] ==='sendSticker')
       console.dir(await tg.sendSticker(currentChat!.id, ps[1]!), { depth: null });
+    else if (ps[0] === 'file' || ps[0] === 'sendDocument')
+      console.dir(await tg.sendDocument(currentChat!.id, {
+        url: ps[1]!,
+        filename: ps[2]!
+      }), { depth: null });
     else if (ps[0] === 'select' || ps[0] === 'getChat') {
       currentChat = await tg.getChat(ps[1]!);
       await contacts(currentChat);
